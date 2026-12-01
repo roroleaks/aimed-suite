@@ -20,7 +20,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQrModal }) => {
   };
 
   return (
-    <section className="relative pt-10 sm:pt-14 pb-10 sm:pb-12 overflow-hidden border-b border-slate-200/80 bg-white">
+    <section className="relative isolate pt-10 sm:pt-16 pb-10 sm:pb-14 overflow-hidden border-b border-slate-200/80 bg-white">
       {/* Background ambient daylight lighting with pointer-events: none */}
       <div 
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[260px] bg-gradient-to-b from-teal-50/70 via-sky-50/30 to-transparent blur-2xl pointer-events-none -z-10" 
@@ -36,22 +36,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQrModal }) => {
               <span>Production Biomedical Informatics Ecosystem</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            <h1 className="text-[2rem] sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
               Unified Medical AI & Clinical Research{' '}
-              <span className="gradient-text block sm:inline">Umbrella Suite</span>
+              <span className="gradient-text">Umbrella Suite</span>
             </h1>
 
-            <p className="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl font-normal leading-relaxed mx-auto lg:mx-0">
+            <p className="mt-5 text-[15px] sm:text-lg text-slate-600 max-w-2xl font-normal leading-relaxed mx-auto lg:mx-0">
               A single production portal consolidating all specialized biomedical web applications — from deterministic PICO evidence retrieval, critical appraisal, and systematic reviews to clinical decision support and guideline calculators.
             </p>
 
             {/* Quick URL Pill with copy and mobile toggle */}
-            <div className="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs">
+            <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs">
               <span className="text-slate-500 font-medium">Production URL:</span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="btn-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-mono text-[11px] border border-slate-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                className="btn-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-mono text-xs border border-slate-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
                 title="Click to copy URL"
               >
                 <span>roshdy-med-suite.vercel.app</span>
@@ -77,8 +77,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQrModal }) => {
           </div>
 
           {/* Right Column: QR Code Card at the right side above the grid */}
-          <div className="hidden sm:flex flex-col items-center bg-slate-50/80 hover:bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs hover:shadow-md transition-all duration-200 shrink-0 w-48 text-center group">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-2">
+          <div className="hidden sm:flex flex-col items-center bg-slate-50/80 hover:bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all duration-200 shrink-0 w-52 text-center group">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-3">
               <Smartphone className="w-3.5 h-3.5 text-teal-600" />
               <span>Mobile QR Code</span>
             </div>
@@ -86,7 +86,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQrModal }) => {
             <button
               type="button"
               onClick={onOpenQrModal}
-              className="w-32 h-32 p-2 bg-white rounded-xl border border-slate-200 shadow-xs flex items-center justify-center cursor-pointer group-hover:border-teal-500/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+              className="w-36 h-36 p-2 bg-white rounded-xl border border-slate-200 shadow-xs flex items-center justify-center cursor-pointer group-hover:border-teal-500/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
               title="Click to expand QR Code"
               aria-label="Expand QR code modal"
             >
@@ -97,16 +97,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQrModal }) => {
               />
             </button>
 
-            <p className="mt-2 text-[10px] text-slate-500 font-medium">
+            <p className="mt-2.5 text-[11px] text-slate-500 font-medium">
               Scan with phone camera
             </p>
             <button
               type="button"
               onClick={onOpenQrModal}
-              className="mt-1 text-[10px] text-teal-700 hover:text-teal-800 font-semibold inline-flex items-center gap-0.5 cursor-pointer underline underline-offset-2"
+              className="mt-1 text-[11px] text-teal-700 hover:text-teal-800 font-semibold inline-flex items-center gap-0.5 cursor-pointer underline underline-offset-2"
             >
               <span>Expand & Copy</span>
-              <ArrowUpRight className="w-2.5 h-2.5" />
+              <ArrowUpRight className="w-3 h-3" />
             </button>
           </div>
         </div>

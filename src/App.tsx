@@ -132,18 +132,16 @@ export function App() {
           <Hero onOpenQrModal={() => setIsQrModalOpen(true)} />
 
           {/* Applications Showcase Section */}
-          <section id="apps-grid" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex-1 w-full">
+          <section id="apps-grid" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex-1 w-full">
             {/* Filter and Headline Bar */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-              <div>
-                <div className="flex items-center gap-3 flex-wrap sm:flex-nowrap">
-                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight whitespace-nowrap">
-                    Biomedical Applications & Tools
-                  </h2>
-                  <span className="h-9 inline-flex items-center px-3.5 rounded-xl text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-700 tabular-nums whitespace-nowrap shrink-0">
-                    {filteredApps.length} Available
-                  </span>
-                </div>
+            <div className="flex flex-col gap-4 mb-8">
+              <div className="flex items-center gap-3 flex-wrap">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                  Biomedical Applications & Tools
+                </h2>
+                <span className="h-7 inline-flex items-center px-2.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 tabular-nums whitespace-nowrap shrink-0">
+                  {filteredApps.length} available
+                </span>
               </div>
 
               {/* Category Pills with Touch Momentum Scroll */}
@@ -156,7 +154,7 @@ export function App() {
 
             {/* Apps Grid: Unified Height Grid with items-stretch */}
             {filteredApps.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
                 {filteredApps.map((app) => (
                   <AppCard
                     key={app.id}
@@ -169,7 +167,7 @@ export function App() {
               <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-xs">
                 <Compass className="w-10 h-10 text-slate-400 mx-auto mb-3" />
                 <h3 className="text-base font-bold text-slate-800">No applications match your query</h3>
-                <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                <p className="text-sm text-slate-500 mt-1.5 max-w-sm mx-auto">
                   Try adjusting your search terms or selecting 'All' from the category filter.
                 </p>
                 <button

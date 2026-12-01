@@ -14,7 +14,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
   appCounts
 }) => {
   return (
-    <div className="flex items-center gap-2 overflow-x-auto pb-1.5 scrollbar-none py-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+    <div className="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-none py-1 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0">
       {CATEGORIES.map((category) => {
         const isSelected = selectedCategory === category;
         const count = appCounts[category as AppCategory] || 0;
@@ -32,7 +32,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
           >
             <span>{category}</span>
             <span
-              className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold tabular-nums ${
+              className={`text-[11px] min-w-[1.25rem] text-center px-1.5 py-px rounded-full font-semibold tabular-nums ${
                 isSelected
                   ? 'bg-white/20 text-white'
                   : 'bg-slate-100 text-slate-600'

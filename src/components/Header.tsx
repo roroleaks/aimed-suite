@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Activity, Compass, X, QrCode, Search } from 'lucide-react';
+import { X, QrCode, Search } from 'lucide-react';
 import { GithubIcon } from './GithubIcon';
 import { APPS_DATA } from '../data/apps';
 
@@ -46,11 +46,11 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="font-bold text-base sm:text-lg tracking-tight text-slate-900 group-hover:text-teal-700 transition-colors duration-150">
                 AIMed Suite
               </span>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 uppercase tracking-wider">
+              <span className="text-[10px] leading-none font-semibold px-1.5 py-1 rounded-md bg-teal-50 text-teal-700 border border-teal-200 uppercase tracking-wider">
                 Hub
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 hidden sm:block">
+            <p className="text-[11px] text-slate-500 hidden sm:block leading-tight mt-0.5">
               Clinical AI & Biomedical Informatics Ecosystem
             </p>
           </div>
@@ -58,7 +58,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Desktop Global Search Bar */}
         {!currentAppId && (
-          <div className="hidden md:flex flex-1 max-w-md mx-4">
+          <div className="hidden md:flex flex-1 min-w-[200px] max-w-md">
             <div className="relative w-full">
               <label htmlFor="global-app-search" className="sr-only">
                 Search medical applications, features, and guidelines
@@ -66,18 +66,18 @@ export const Header: React.FC<HeaderProps> = ({
               <input
                 id="global-app-search"
                 type="search"
-                placeholder="Search across all 12 medical web apps, features..."
+                placeholder={`Search ${APPS_DATA.length} apps & features…`}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-9 bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 rounded-xl px-4 pl-9 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-colors duration-150"
+                className="w-full h-9 bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 rounded-xl pr-8 pl-9 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-colors duration-150"
               />
-              <Compass className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" aria-hidden="true" />
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" aria-hidden="true" />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search query"
-                  className="absolute right-2.5 top-2 text-xs text-slate-400 hover:text-slate-600 p-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-600"
+                  className="absolute right-2.5 top-2.5 text-xs text-slate-400 hover:text-slate-600 p-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-600"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -94,7 +94,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
               aria-label="Toggle mobile search"
-              className="md:hidden btn-press p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+              className="md:hidden btn-press w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -110,38 +110,9 @@ export const Header: React.FC<HeaderProps> = ({
               title="Scan QR Code for mobile"
             >
               <QrCode className="w-4 h-4 text-teal-600" />
-              <span className="hidden sm:inline">Mobile QR</span>
+              <span className="hidden lg:inline">Mobile QR</span>
             </button>
           )}
-
-          {/* Quick Repo Dropdown (Desktop) */}
-          <div className="relative hidden lg:block">
-            <label htmlFor="header-jump-select" className="sr-only">Jump to application</label>
-            <select
-              id="header-jump-select"
-              value={currentAppId || ''}
-              onChange={(e) => {
-                if (e.target.value) {
-                  onSelectApp(e.target.value);
-                } else {
-                  onNavigateHome();
-                }
-              }}
-              className="h-9 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs text-slate-700 rounded-xl px-3 pr-8 focus:outline-none focus:border-teal-500 focus-visible:ring-2 focus-visible:ring-teal-600 cursor-pointer transition-colors duration-150 appearance-none font-medium"
-            >
-              <option value="">Jump to application...</option>
-              {APPS_DATA.map((app) => (
-                <option key={app.id} value={app.id}>
-                  {app.name} ({app.category})
-                </option>
-              ))}
-            </select>
-            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500" aria-hidden="true">
-              <svg className="fill-current h-4 w-4" viewBox="0 0 20 20">
-                <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
-              </svg>
-            </div>
-          </div>
 
           {/* GitHub Profile */}
           <a
@@ -152,8 +123,8 @@ export const Header: React.FC<HeaderProps> = ({
             className="btn-press flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 text-xs font-semibold focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:outline-none"
             title="Dr. Raouf Roshdy on GitHub"
           >
-            <GithubIcon className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">roroleaks</span>
+            <GithubIcon className="w-4 h-4" />
+            <span className="hidden lg:inline">roroleaks</span>
           </a>
 
           {/* Lead Investigator Badge with Photo */}
@@ -173,7 +144,7 @@ export const Header: React.FC<HeaderProps> = ({
               />
               <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white" aria-hidden="true"></span>
             </a>
-            <div className="hidden sm:block text-left">
+            <div className="hidden lg:block text-left">
               <a
                 href="https://dr-raouf.lovable.app/"
                 target="_blank"
@@ -183,7 +154,7 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 Dr. Raouf Roshdy
               </a>
-              <div className="text-[10px] text-teal-600 font-semibold">Lead Investigator</div>
+              <div className="text-[11px] text-teal-700 font-semibold leading-tight mt-0.5">Lead Investigator</div>
             </div>
           </div>
         </div>
@@ -195,13 +166,13 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="relative w-full">
             <input
               type="search"
-              placeholder="Search 12 medical apps, features..."
+              placeholder={`Search ${APPS_DATA.length} apps & features…`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               autoFocus
-              className="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 pl-9 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+              className="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl pr-9 pl-9 text-base text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
             />
-            <Compass className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" aria-hidden="true" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" aria-hidden="true" />
             {searchQuery && (
               <button
                 type="button"

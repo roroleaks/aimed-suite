@@ -40,7 +40,7 @@ export const AppCard: React.FC<AppCardProps> = ({ app, onOpenApp }) => {
 
       <div className="flex flex-col flex-1">
         {/* Header: Icon, Category & Actions (Unified Min-Height) */}
-        <div className="flex items-start justify-between gap-3 mb-3.5 min-h-[48px]">
+        <div className="flex items-start justify-between gap-3 mb-4 min-h-[48px]">
           <div className="flex items-center gap-3 min-w-0">
             {/* Concentric radii: wrapper 12px, padding 6px -> inner image 6px */}
             <div 
@@ -58,16 +58,16 @@ export const AppCard: React.FC<AppCardProps> = ({ app, onOpenApp }) => {
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${categoryStyle.bg} ${categoryStyle.text} ${categoryStyle.border}`}>
+                <span className={`text-[10px] leading-none font-bold uppercase tracking-wider px-2 py-1 rounded-md border ${categoryStyle.bg} ${categoryStyle.text} ${categoryStyle.border}`}>
                   {app.category}
                 </span>
                 {app.featured && (
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">
+                  <span className="text-[10px] leading-none font-bold px-2 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200/80">
                     Flagship
                   </span>
                 )}
               </div>
-              <h3 className="text-[17px] font-bold text-slate-900 group-hover:text-teal-700 transition-colors duration-150 truncate leading-snug">
+              <h3 className="text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors duration-150 truncate leading-snug">
                 {app.name}
               </h3>
             </div>
@@ -88,44 +88,45 @@ export const AppCard: React.FC<AppCardProps> = ({ app, onOpenApp }) => {
         </div>
 
         {/* Tagline: unified 20px height with line-clamp */}
-        <div className="h-5 mb-2 flex items-center">
-          <p className="text-xs font-semibold text-slate-800 line-clamp-1 truncate" title={app.tagline}>
+        <div className="mb-2">
+          <p className="text-[13px] font-semibold text-slate-800 truncate" title={app.tagline}>
             {app.tagline}
           </p>
         </div>
 
         {/* Description: unified 60px height (3 lines) across all cards */}
-        <div className="h-[3.75rem] mb-4 overflow-hidden">
-          <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+        <div className="min-h-[4.0625rem] mb-4">
+          <p className="text-[13px] text-slate-600 leading-[1.5625rem] line-clamp-3">
             {app.description}
           </p>
         </div>
 
         {/* Clinical Badges / Chips: unified 28px height */}
-        <div className="h-7 mb-4 flex items-center gap-1.5 overflow-hidden">
-          {app.badges.slice(0, 3).map((badge, idx) => (
+        <div className="mb-5 flex items-center gap-1.5 overflow-hidden">
+          {app.badges.slice(0, 2).map((badge, idx) => (
             <span
               key={idx}
-              className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100/90 text-slate-700 border border-slate-200/80 whitespace-nowrap"
+              className="text-[11px] leading-4 font-medium px-2 py-0.5 rounded-md bg-slate-100/90 text-slate-700 border border-slate-200/80 whitespace-nowrap min-w-0 truncate"
+              title={badge}
             >
               {badge}
             </span>
           ))}
-          {app.badges.length > 3 && (
-            <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-slate-100/70 text-slate-500 border border-slate-200/50 tabular-nums whitespace-nowrap">
-              +{app.badges.length - 3}
+          {app.badges.length > 2 && (
+            <span className="text-[11px] leading-4 font-medium px-1.5 py-0.5 rounded-md bg-slate-100/70 text-slate-500 border border-slate-200/50 tabular-nums whitespace-nowrap shrink-0">
+              +{app.badges.length - 2}
             </span>
           )}
         </div>
       </div>
 
       {/* Card Action Footer: Asymmetric padding + tactile press + 40px hit area */}
-      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 mt-auto">
+      <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 mt-auto">
         <a
           href={app.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-press flex-1 h-10 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs hover:shadow-md cursor-pointer focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1 focus-visible:outline-none"
+          className="btn-press flex-1 h-10 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[13px] font-semibold flex items-center justify-center gap-1.5 shadow-xs hover:shadow-md cursor-pointer focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1 focus-visible:outline-none"
         >
           <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
           <span>Launch web app</span>
@@ -135,7 +136,7 @@ export const AppCard: React.FC<AppCardProps> = ({ app, onOpenApp }) => {
         <button
           type="button"
           onClick={() => onOpenApp(app.id)}
-          className="btn-press h-10 px-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 text-xs font-medium flex items-center gap-1 cursor-pointer focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 focus-visible:outline-none"
+          className="btn-press h-10 px-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 text-[13px] font-medium flex items-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 focus-visible:outline-none"
           title="View specs & workflow"
         >
           <Info className="w-3.5 h-3.5 text-slate-500" />
