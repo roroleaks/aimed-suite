@@ -1,6 +1,6 @@
 import { AppItem, AppCategory } from '../types';
 
-export const APPS_DATA: AppItem[] = [
+const ALL_APPS: AppItem[] = [
   {
     id: 'aipico',
     name: 'AIPICO v3.1',
@@ -447,6 +447,18 @@ export const APPS_DATA: AppItem[] = [
     authorNotes: 'Developed by Dr. Raouf Roshdy. Research tool only: not a diagnostic device; read alongside clinical judgement.'
   }
 ];
+
+// Apps listed only on roshdy-med-suite, not on the AIMed Suite site
+// (aimed-suite.vercel.app and its preview deployments). Both sites deploy
+// from this repo, so the split is made by hostname at runtime.
+const HIDDEN_ON_AIMED_SUITE = new Set(['omri']);
+
+const isAimedSuiteHost =
+  typeof window !== 'undefined' && window.location.hostname.startsWith('aimed-suite');
+
+export const APPS_DATA: AppItem[] = isAimedSuiteHost
+  ? ALL_APPS.filter((app) => !HIDDEN_ON_AIMED_SUITE.has(app.id))
+  : ALL_APPS;
 
 export const CATEGORIES: AppCategory[] = [
   'All',

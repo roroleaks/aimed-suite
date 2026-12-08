@@ -23,7 +23,7 @@ A production-grade umbrella web portal consolidating **13 specialized biomedical
 | 10 | **RoroGPT** | Medical AI & Search | `https://rorogpt.uk` | [`roroleaks/rorogpt`](https://github.com/roroleaks/rorogpt) | Intelligent clinical reasoning assistant calibrated for biomedical inquiry, differential diagnosis, and medical education. |
 | 11 | **Free AI Tracker** | Medical AI & Search | `https://free-ai-tracker.vercel.app` | [`roroleaks/free-ai-tracker`](https://github.com/roroleaks/free-ai-tracker) | Real-time tracker for free-tier frontier AI models (Gemini, Groq, Mistral, OpenAI), context limits, and API quotas. |
 | 12 | **Kashef (كاشف)** | Critical Appraisal | `https://kashef-psi.vercel.app` | [`roroleaks/kashef`](https://github.com/roroleaks/kashef) | Probabilistic AI text estimation & evidence breakdown across biomedical papers and manuscripts via multi-signal stylometry and zero-retention LLM forensics. |
-| 13 | **OMRI** | Clinical CDSS | `https://omri-five.vercel.app` | [`roroleaks/OMRI`](https://github.com/roroleaks/OMRI) | Obesity–Metabolic Risk Composite Index: age- and sex-standardized allometric weight, waist and hip residuals; NHANES-derived and externally validated; runs entirely in the browser. |
+| 13 | **OMRI** (roshdy-med-suite only) | Clinical CDSS | `https://omri-five.vercel.app` | [`roroleaks/OMRI`](https://github.com/roroleaks/OMRI) | Obesity–Metabolic Risk Composite Index: age- and sex-standardized allometric weight, waist and hip residuals; NHANES-derived and externally validated; runs entirely in the browser. |
 
 ---
 
