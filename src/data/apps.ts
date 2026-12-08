@@ -410,6 +410,41 @@ export const APPS_DATA: AppItem[] = [
       { step: '4', title: 'Consensus & Breakdown', desc: 'Consensus combiner outputs calibrated probability ranges, per-paragraph heat-map, and JSON export.' }
     ],
     authorNotes: 'Engineered by Dr. Raouf Roshdy to provide transparent, probabilistic AI text estimation for scientific integrity without unscientific binary claims.'
+  },
+  {
+    id: 'omri',
+    name: 'OMRI',
+    tagline: 'Obesity–Metabolic Risk Composite Index Calculator',
+    description: 'Clinical calculator splitting body shape into three near-orthogonal, age- and sex-standardized allometric residuals (weight-for-height, waist and hip). Derived in NHANES 2021–2023 (n = 5,898) and externally validated in NHANES 2017–2020 (n = 8,338).',
+    category: 'Clinical CDSS',
+    iconUrl: '/icons/omri.png',
+    liveUrl: 'https://omri-five.vercel.app',
+    githubUrl: 'https://github.com/roroleaks/OMRI',
+    primaryLanguage: 'Python / JS',
+    featured: true,
+    status: 'Production',
+    badges: ['NHANES 2021–2023', 'Allometric Residuals', 'External Validation', 'In-Browser Only'],
+    color: {
+      primary: '#1a5c8a', // OMRI Navy
+      accent: '#3b82c4',
+      bg: 'rgba(26, 92, 138, 0.08)',
+      border: 'rgba(59, 130, 196, 0.3)'
+    },
+    clinicalHighlights: [
+      'Three near-orthogonal residuals (pairwise r ≤ 0.02): weight-for-height, waist-for-weight & height, and protective hip-for-weight & height',
+      'OMRI-Anthro (0–100) peer-relative score, where 50 is the US adult mean for the same age and sex',
+      'OMRI-Clinical (%) predicted probability of non-waist metabolic-syndrome clustering',
+      'Age + Sex + OMRI had the highest AUC on all 7 external-validation endpoints versus BMI and WHtR'
+    ],
+    supportedStandards: ['NHANES Survey Weights', 'External Validation (2017–2020)', 'Frozen JSON Spec', 'Research Use Only'],
+    exportFormats: ['Python CLI', 'Frozen Parameter JSON', 'Browser Calculator'],
+    workflowSteps: [
+      { step: '1', title: 'Anthropometric Intake', desc: 'Enter age, sex, height, weight, waist and hip circumference. Nothing leaves the browser.' },
+      { step: '2', title: 'Allometric Residuals', desc: 'Computes age- and sex-standardized weight, waist and hip residuals from the frozen NHANES equations.' },
+      { step: '3', title: 'Composite Score', desc: 'Combines the residuals into Z_OMRI and the OMRI-Anthro tier (Low, Moderate, Elevated, High).' },
+      { step: '4', title: 'Clinical Risk', desc: 'Reports the OMRI-Clinical probability of non-waist metabolic-syndrome clustering.' }
+    ],
+    authorNotes: 'Developed by Dr. Raouf Roshdy. Research tool only: not a diagnostic device; read alongside clinical judgement.'
   }
 ];
 

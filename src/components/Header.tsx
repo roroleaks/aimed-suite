@@ -66,7 +66,7 @@ export const Header: React.FC<HeaderProps> = ({
               <input
                 id="global-app-search"
                 type="search"
-                placeholder="Search across all 12 medical web apps, features..."
+                placeholder="Search across all 13 medical web apps, features..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full h-9 bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 rounded-xl px-4 pl-9 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-colors duration-150"
@@ -195,7 +195,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="relative w-full">
             <input
               type="search"
-              placeholder="Search 12 medical apps, features..."
+              placeholder="Search 13 medical apps, features..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               autoFocus
