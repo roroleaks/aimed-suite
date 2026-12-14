@@ -445,6 +445,41 @@ const ALL_APPS: AppItem[] = [
       { step: '4', title: 'Clinical Risk', desc: 'Reports the OMRI-Clinical probability of non-waist metabolic-syndrome clustering.' }
     ],
     authorNotes: 'Developed by Dr. Raouf Roshdy. Research tool only: not a diagnostic device; read alongside clinical judgement.'
+  },
+  {
+    id: 'reffind',
+    name: 'RefFind',
+    tagline: 'Transparent Medical Literature Discovery & Reference Finder',
+    description: 'Builds a transparent, editable search strategy from your topic, searches PubMed, Europe PMC, OpenAlex, Semantic Scholar and DOAJ in parallel, merges duplicates, keeps only references with an abstract, and ranks them with a deterministic relevance score.',
+    category: 'Literature & Presentation',
+    iconUrl: '/icons/reffind.png',
+    liveUrl: 'https://reffind.vercel.app',
+    githubUrl: 'https://github.com/roroleaks/RefFind',
+    primaryLanguage: 'TypeScript',
+    featured: true,
+    status: 'Production',
+    badges: ['PubMed + Europe PMC', 'MeSH Verification', 'Deterministic Scoring', 'Signed PDF Export'],
+    color: {
+      primary: '#0f766e', // RefFind Teal
+      accent: '#14b8a6',
+      bg: 'rgba(15, 118, 110, 0.08)',
+      border: 'rgba(20, 184, 166, 0.3)'
+    },
+    clinicalHighlights: [
+      'Concept-based strategy builder: every MeSH candidate is verified against NCBI MeSH, unverified terms become free text',
+      'Five sources searched in parallel: PubMed (up to 1,000 records), Europe PMC, OpenAlex, Semantic Scholar and DOAJ',
+      'Identifier-based deduplication (DOI, PMID, PMCID) with a strict exact-title rule; records without an abstract are hidden',
+      'Deterministic rf-score-1 relevance model with adjustable threshold; retracted papers are labelled and listed last'
+    ],
+    supportedStandards: ['NCBI MeSH', 'PubMed E-utilities', 'Europe PMC REST', 'HMAC-Signed Results'],
+    exportFormats: ['Reference List PDF', 'Annotated Bibliography PDF', 'Structured JSON'],
+    workflowSteps: [
+      { step: '1', title: 'Topic', desc: 'Describe the research topic in your own words; it is never rewritten.' },
+      { step: '2', title: 'Strategy', desc: 'Review and edit concepts, synonyms and verified MeSH headings, and see the exact PubMed and Europe PMC queries.' },
+      { step: '3', title: 'Search & Score', desc: 'Searches five databases, merges duplicates, drops records without abstracts, and scores each for topical relevance.' },
+      { step: '4', title: 'Export', desc: 'Exports a signed PDF reference list or annotated bibliography with the full strategy and search log.' }
+    ],
+    authorNotes: 'Developed by Dr. Raouf Roshdy for literature discovery. Relevance scores describe match to the search strategy, not study quality; not a substitute for a systematic review or critical appraisal.'
   }
 ];
 
