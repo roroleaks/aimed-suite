@@ -137,8 +137,8 @@ export function App() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
               <div>
                 <div className="flex items-center gap-3 flex-wrap sm:flex-nowrap">
-                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight whitespace-nowrap">
-                    Biomedical Applications & Tools
+                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight sm:whitespace-nowrap">
+                    Biomedical Applications &amp; Tools
                   </h2>
                   <span className="h-9 inline-flex items-center px-3.5 rounded-xl text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-700 tabular-nums whitespace-nowrap shrink-0">
                     {filteredApps.length} Available
@@ -166,8 +166,8 @@ export function App() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-xs">
-                <Compass className="w-10 h-10 text-slate-400 mx-auto mb-3" />
+              <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                <Compass className="w-10 h-10 text-slate-400 mx-auto mb-3" aria-hidden="true" />
                 <h3 className="text-base font-bold text-slate-800">No applications match your query</h3>
                 <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
                   Try adjusting your search terms or selecting 'All' from the category filter.

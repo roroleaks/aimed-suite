@@ -24,15 +24,16 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
             key={category}
             type="button"
             onClick={() => onSelectCategory(category)}
-            className={`h-9 btn-press whitespace-nowrap px-3.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 focus-visible:outline-none transition-colors duration-150 shrink-0 ${
+            aria-pressed={isSelected}
+            className={`h-9 btn-press whitespace-nowrap px-3.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 focus-visible:outline-none shrink-0 ${
               isSelected
-                ? 'bg-teal-600 text-white shadow-xs'
+                ? 'bg-teal-600 text-white shadow-sm'
                 : 'bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200/90'
             }`}
           >
             <span>{category}</span>
             <span
-              className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold tabular-nums ${
+              className={`text-[10px] leading-none px-1.5 py-0.5 rounded-full font-bold tabular-nums ${
                 isSelected
                   ? 'bg-white/20 text-white'
                   : 'bg-slate-100 text-slate-600'

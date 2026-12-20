@@ -33,7 +33,7 @@ export const AppCard: React.FC<AppCardProps> = ({ app, onOpenApp }) => {
     <div className="daylight-card daylight-card-hover rounded-2xl p-6 flex flex-col justify-between h-full bg-white relative overflow-hidden group">
       {/* Top ambient color strip */}
       <div 
-        className="absolute top-0 left-0 right-0 h-[3px] opacity-85 group-hover:opacity-100 transition-opacity duration-200"
+        className="absolute top-0 left-0 right-0 h-[3px] opacity-85 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
         style={{ backgroundColor: app.color.primary }}
         aria-hidden="true"
       />
@@ -44,7 +44,7 @@ export const AppCard: React.FC<AppCardProps> = ({ app, onOpenApp }) => {
           <div className="flex items-center gap-3 min-w-0">
             {/* Concentric radii: wrapper 12px, padding 6px -> inner image 6px */}
             <div 
-              className="w-12 h-12 rounded-xl flex items-center justify-center border shadow-xs p-1.5 overflow-hidden shrink-0 bg-slate-50"
+              className="w-12 h-12 rounded-xl flex items-center justify-center border shadow-sm p-1.5 overflow-hidden shrink-0 bg-slate-50"
               style={{ borderColor: '#e2e8f0' }}
             >
               <img 
@@ -67,27 +67,27 @@ export const AppCard: React.FC<AppCardProps> = ({ app, onOpenApp }) => {
                   </span>
                 )}
               </div>
-              <h3 className="text-[17px] font-bold text-slate-900 group-hover:text-teal-700 transition-colors duration-150 truncate leading-snug">
+              <h3 className="text-[17px] font-bold text-slate-900 group-hover:text-teal-700 transition-colors duration-150 truncate leading-snug" title={app.name}>
                 {app.name}
               </h3>
             </div>
           </div>
 
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex items-center gap-1 shrink-0 -mr-1">
             <a
               href={app.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${app.name} source code on GitHub`}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:outline-none cursor-pointer"
+              className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:outline-none cursor-pointer"
               title="View source on GitHub"
             >
-              <GithubIcon className="w-4 h-4" />
+              <GithubIcon className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        {/* Tagline: unified 20px height with line-clamp */}
+        {/* Tagline: unified 20px height with line-clamp and full tooltip */}
         <div className="h-5 mb-2 flex items-center">
           <p className="text-xs font-semibold text-slate-800 line-clamp-1 truncate" title={app.tagline}>
             {app.tagline}
@@ -96,7 +96,7 @@ export const AppCard: React.FC<AppCardProps> = ({ app, onOpenApp }) => {
 
         {/* Description: unified 60px height (3 lines) across all cards */}
         <div className="h-[3.75rem] mb-4 overflow-hidden">
-          <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+          <p className="text-xs text-slate-600 leading-relaxed line-clamp-3" title={app.description}>
             {app.description}
           </p>
         </div>
@@ -125,20 +125,20 @@ export const AppCard: React.FC<AppCardProps> = ({ app, onOpenApp }) => {
           href={app.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-press flex-1 h-10 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs hover:shadow-md cursor-pointer focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1 focus-visible:outline-none"
+          className="btn-press flex-1 h-10 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1 focus-visible:outline-none"
         >
-          <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+          <Play className="w-3.5 h-3.5 fill-current ml-0.5" aria-hidden="true" />
           <span>Launch web app</span>
-          <ExternalLink className="w-3.5 h-3.5 ml-0.5 opacity-80" />
+          <ExternalLink className="w-3.5 h-3.5 ml-0.5 opacity-80" aria-hidden="true" />
         </a>
 
         <button
           type="button"
           onClick={() => onOpenApp(app.id)}
-          className="btn-press h-10 px-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 text-xs font-medium flex items-center gap-1 cursor-pointer focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 focus-visible:outline-none"
+          className="btn-press h-10 pl-3 pr-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 text-xs font-medium flex items-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 focus-visible:outline-none shrink-0"
           title="View specs & workflow"
         >
-          <Info className="w-3.5 h-3.5 text-slate-500" />
+          <Info className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
           <span>View specs</span>
         </button>
       </div>

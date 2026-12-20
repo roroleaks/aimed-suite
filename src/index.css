@@ -20,10 +20,16 @@
   h1, h2, h3, h4, h5, h6 {
     text-wrap: balance;
     letter-spacing: -0.022em;
+    scroll-margin-top: 5rem;
   }
 
   p {
     text-wrap: pretty;
+  }
+
+  a {
+    text-underline-position: from-font;
+    text-decoration-skip-ink: auto;
   }
 
   /* Accessible focus-visible ring replacing bare focus */
@@ -49,6 +55,14 @@
   }
 }
 
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* Layered elevation shadows from interface-polish craft rules */
 .daylight-card {
   background: #ffffff;
@@ -57,10 +71,12 @@
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 150ms ease;
 }
 
-.daylight-card-hover:hover {
-  transform: translateY(-2px);
-  border-color: rgba(13, 148, 136, 0.35);
-  box-shadow: 0 0 0 1px rgba(13, 148, 136, 0.25), 0 10px 24px -4px rgba(13, 148, 136, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+@media (hover: hover) {
+  .daylight-card-hover:hover {
+    transform: translateY(-2px);
+    border-color: rgba(13, 148, 136, 0.35);
+    box-shadow: 0 0 0 1px rgba(13, 148, 136, 0.25), 0 10px 24px -4px rgba(13, 148, 136, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+  }
 }
 
 /* Hairline image outline so light images do not bleed into light surfaces */
@@ -71,7 +87,7 @@
 
 /* Tactile press feedback on interactive buttons */
 .btn-press {
-  transition: transform 150ms ease-out, background-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
+  transition: transform 150ms ease-out, background-color 150ms ease, box-shadow 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 .btn-press:active {
   transform: scale(0.98);
@@ -85,4 +101,16 @@
   background-color: #f8fafc;
   background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
   background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .daylight-card,
+  .btn-press,
+  .animate-pulse {
+    transition: none !important;
+    animation: none !important;
+  }
 }

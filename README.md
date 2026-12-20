@@ -3,7 +3,7 @@
 > **Unified Biomedical Informatics & Clinical Decision Support Ecosystem**  
 > Engineered by **Dr. Raouf Roshdy** (`@roroleaks`)
 
-A production-grade umbrella web portal consolidating **14 specialized biomedical web applications** under a unified branding design system, cohesive clinical navigation, and dedicated in-portal interactive workspaces (`/app/:id`) deployed on Vercel.
+A production-grade umbrella web portal consolidating **15 specialized biomedical web applications** under a unified branding design system, cohesive clinical navigation, and dedicated in-portal interactive workspaces (`/app/:id`) deployed on Vercel.
 
 ---
 
@@ -15,7 +15,7 @@ A production-grade umbrella web portal consolidating **14 specialized biomedical
 | 2 | **Aimed** | Evidence Synthesis | `https://aimed-pico.vercel.app` | [`roroleaks/AIMED`](https://github.com/roroleaks/AIMED) | Universal multi-specialty clinical intelligence across 15 core medical disciplines (ACOG, AHA, NCCN, AAP, KDIGO). |
 | 3 | **AppraisAI** | Critical Appraisal | `https://apprais-ai.vercel.app` | [`roroleaks/AppraisAI`](https://github.com/roroleaks/AppraisAI) | Automated paper critical appraisal adhering to EQUATOR checklists, Cochrane RoB 2.0, AMSTAR-2, and GRADE. |
 | 4 | **Preppt** | Literature & Presentation | `https://preppt-ai.vercel.app` | [`roroleaks/Preppt`](https://github.com/roroleaks/Preppt) | Europe PMC & Semantic Scholar dual retrieval, multi-factor ranking, and publication-grade Word slide card export. |
-| 5 | **SciDraft AI** | Academic Writing | `https://scidraft-ai.vercel.app` | [`roroleaks/scidraft-ai`](https://github.com/roroleaks/scidraft-ai) | Systematic literature harvesting, Oxford CEBM Evidence Hierarchy (Levels 1–5), and synchronized Vancouver/APA citations. |
+| 5 | **SciDraft AI** | Evidence Synthesis | `https://scidraft-ai.vercel.app` | [`roroleaks/scidraft-ai`](https://github.com/roroleaks/scidraft-ai) | Systematic literature harvesting, Oxford CEBM Evidence Hierarchy (Levels 1–5), and synchronized Vancouver/APA citations. |
 | 6 | **SysrevAI** | Evidence Synthesis | `https://sysrevai.vercel.app` | [`roroleaks/Sysrevai`](https://github.com/roroleaks/Sysrevai) | PRISMA 2020 systematic review screening, automated deduplication, and structured PICO extraction. |
 | 7 | **AIVF** | Clinical CDSS | `https://aifv.vercel.app` | [`roroleaks/AIVF`](https://github.com/roroleaks/AIVF) | AI-IVF Clinical Decision Support System: ESHRE 2025 individualized controlled ovarian stimulation (COS), CONSORT nomogram, and POSEIDON stratification. |
 | 8 | **EHC OBGYN Guidelines** | Practice Guidelines | `https://ehc-obgyn-gl.vercel.app` | [`roroleaks/ehc-obgyn-guidelines`](https://github.com/roroleaks/ehc-obgyn-guidelines) | Interactive bedside reference manual for obstetric emergencies, high-risk labor management, and pharmacotherapy. |
@@ -25,6 +25,7 @@ A production-grade umbrella web portal consolidating **14 specialized biomedical
 | 12 | **Kashef (كاشف)** | Critical Appraisal | `https://kashef-psi.vercel.app` | [`roroleaks/kashef`](https://github.com/roroleaks/kashef) | Probabilistic AI text estimation & evidence breakdown across biomedical papers and manuscripts via multi-signal stylometry and zero-retention LLM forensics. |
 | 13 | **OMRI** (roshdy-med-suite only) | Clinical CDSS | `https://omri-five.vercel.app` | [`roroleaks/OMRI`](https://github.com/roroleaks/OMRI) | Obesity–Metabolic Risk Composite Index: age- and sex-standardized allometric weight, waist and hip residuals; NHANES-derived and externally validated; runs entirely in the browser. |
 | 14 | **RefFind** | Literature & Presentation | `https://reffind.vercel.app` | [`roroleaks/RefFind`](https://github.com/roroleaks/RefFind) | Transparent literature discovery: MeSH-verified search strategy, parallel PubMed, Europe PMC, OpenAlex, Semantic Scholar and DOAJ retrieval, deduplication, deterministic relevance scoring, and signed PDF exports. |
+| 15 | **ProtocolAI** | Evidence Synthesis | `https://protocolai-roshdy.vercel.app/` | [`roroleaks/ProtocolAI`](https://github.com/roroleaks/ProtocolAI) | AI-assisted clinical research design & protocol development governed by deterministic rules, SPIRIT/CONSORT/STROBE checklists, and methodological auditing. |
 
 ---
 
@@ -32,7 +33,7 @@ A production-grade umbrella web portal consolidating **14 specialized biomedical
 
 1. **Unified Umbrella Branding**:
    - Distinctive clinical teal & dark slate aesthetic matching the AIMed Biomedical Informatics design language.
-   - Live metrics summary: 14 Web Apps, 15+ Medical Specialties, 100% Deterministic Evidence Parity, ICMJE Vancouver & APA formatting.
+   - Live metrics summary: 15 Web Apps, 15+ Medical Specialties, 100% Deterministic Evidence Parity, ICMJE Vancouver & APA formatting.
    - Real-time search and filterable category pills (`All`, `Clinical CDSS`, `Evidence Synthesis`, `Critical Appraisal`, `Literature & Presentation`, `Practice Guidelines`, `Medical AI & Search`).
 
 2. **Dedicated Route for Every Application (`/app/:id`)**:

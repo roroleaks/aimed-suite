@@ -25,7 +25,7 @@ export const AppRunner: React.FC<AppRunnerProps> = ({ app, onBack, onSelectApp }
   return (
     <div className="flex flex-col bg-slate-50 text-slate-900 min-h-[calc(100vh-4rem)]">
       {/* Top Application Control Toolbar */}
-      <div className="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-3 flex-wrap shadow-xs">
+      <div className="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-3 flex-wrap shadow-sm">
         {/* Left: Back & Identity */}
         <div className="flex items-center gap-3">
           <button
@@ -113,7 +113,7 @@ export const AppRunner: React.FC<AppRunnerProps> = ({ app, onBack, onSelectApp }
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-start gap-5">
               {/* Concentric radii: 16px outer, 8px padding -> 8px inner */}
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 border border-slate-200 p-2 shadow-xs shrink-0 flex items-center justify-center">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 border border-slate-200 p-2 shadow-sm shrink-0 flex items-center justify-center">
                 <img src={app.iconUrl} alt={app.name} className="w-full h-full object-contain rounded-[8px] img-hairline" />
               </div>
               <div>
@@ -183,44 +183,44 @@ export const AppRunner: React.FC<AppRunnerProps> = ({ app, onBack, onSelectApp }
         </div>
 
         {/* Tab Navigation for Detailed Specs */}
-        <div className="flex items-center gap-2 mb-6 border-b border-slate-200 pb-2">
+        <div className="flex items-center gap-2 mb-6 border-b border-slate-200 pb-2 overflow-x-auto scrollbar-none">
           <button
             type="button"
             onClick={() => setActiveTab('workflow')}
-            className={`btn-press px-4 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
+            className={`btn-press whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
               activeTab === 'workflow'
-                ? 'bg-teal-600 text-white shadow-xs'
+                ? 'bg-teal-600 text-white shadow-sm'
                 : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200'
             }`}
           >
-            <Layers className="w-4 h-4" />
+            <Layers className="w-4 h-4" aria-hidden="true" />
             <span>Clinical workflow pipeline</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('rules')}
-            className={`btn-press px-4 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
+            className={`btn-press whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
               activeTab === 'rules'
-                ? 'bg-teal-600 text-white shadow-xs'
+                ? 'bg-teal-600 text-white shadow-sm'
                 : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200'
             }`}
           >
-            <ShieldCheck className="w-4 h-4" />
-            <span>Integrity guarantees & scope</span>
+            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+            <span>Integrity guarantees &amp; scope</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('exports')}
-            className={`btn-press px-4 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
+            className={`btn-press whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
               activeTab === 'exports'
-                ? 'bg-teal-600 text-white shadow-xs'
+                ? 'bg-teal-600 text-white shadow-sm'
                 : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200'
             }`}
           >
-            <FileCheck2 className="w-4 h-4" />
-            <span>Citation & export deliverables</span>
+            <FileCheck2 className="w-4 h-4" aria-hidden="true" />
+            <span>Citation &amp; export deliverables</span>
           </button>
         </div>
 
@@ -228,7 +228,7 @@ export const AppRunner: React.FC<AppRunnerProps> = ({ app, onBack, onSelectApp }
         {activeTab === 'workflow' && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             {app.workflowSteps.map((step) => (
-              <div key={step.step} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
+              <div key={step.step} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
                 <div>
                   <div className="w-8 h-8 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold flex items-center justify-center mb-3 tabular-nums">
                     Step {step.step}
@@ -246,7 +246,7 @@ export const AppRunner: React.FC<AppRunnerProps> = ({ app, onBack, onSelectApp }
           <div className="space-y-4 mb-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {app.clinicalHighlights.map((highlight, idx) => (
-                <div key={idx} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex items-start gap-3">
+                <div key={idx} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start gap-3">
                   <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-1">
@@ -273,7 +273,7 @@ export const AppRunner: React.FC<AppRunnerProps> = ({ app, onBack, onSelectApp }
         {/* Tab 3: Exports & Citation Standards */}
         {activeTab === 'exports' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
               <h4 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
                 <FileCheck2 className="w-4 h-4 text-teal-600" />
                 <span>Publication-grade exports</span>
@@ -288,7 +288,7 @@ export const AppRunner: React.FC<AppRunnerProps> = ({ app, onBack, onSelectApp }
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
               <h4 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-sky-600" />
                 <span>Supported practice guidelines & authorities</span>
@@ -305,20 +305,20 @@ export const AppRunner: React.FC<AppRunnerProps> = ({ app, onBack, onSelectApp }
         )}
 
         {/* Lead Investigator Attribution Card */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <a
               href="https://dr-raouf.lovable.app/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit Dr. Raouf Roshdy's academic portfolio (opens in a new tab)"
-              className="cursor-pointer block rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 transition-transform duration-150 active:scale-95"
+              className="cursor-pointer block rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 transition-transform duration-150 active:scale-95 shrink-0"
               title="Dr. Raouf Roshdy"
             >
               <img
                 src="/dr-raouf.jpg"
                 alt="Dr. Raouf Roshdy"
-                className="w-12 h-12 rounded-full object-cover border-2 border-teal-500/40 shadow-xs hover:border-teal-500 transition-colors duration-150 img-hairline"
+                className="w-12 h-12 rounded-full object-cover border-2 border-teal-500/40 shadow-sm hover:border-teal-500 transition-colors duration-150 img-hairline"
               />
             </a>
             <div>

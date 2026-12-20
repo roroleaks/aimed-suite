@@ -480,6 +480,43 @@ const ALL_APPS: AppItem[] = [
       { step: '4', title: 'Export', desc: 'Exports a signed PDF reference list or annotated bibliography with the full strategy and search log.' }
     ],
     authorNotes: 'Developed by Dr. Raouf Roshdy for literature discovery. Relevance scores describe match to the search strategy, not study quality; not a substitute for a systematic review or critical appraisal.'
+  },
+  {
+    id: 'protocolai',
+    name: 'ProtocolAI',
+    tagline: 'AI-Assisted Clinical Research Design & Protocol Development',
+    description: 'Turns a research idea into a structured clinical research protocol. Deterministic rules govern the methodology, and AI only suggests, with every suggestion labelled.',
+    category: 'Evidence Synthesis',
+    iconUrl: '/icons/protocolai.svg',
+    liveUrl: 'https://protocolai-roshdy.vercel.app/',
+    githubUrl: 'https://github.com/roroleaks/ProtocolAI',
+    primaryLanguage: 'TypeScript',
+    status: 'Preview',
+    badges: ['Deterministic rules', 'Provenance labels', 'Asks for no patient data', 'Gemini (advisory only)'],
+    color: {
+      primary: '#0f766e',
+      accent: '#0d5f59',
+      bg: '#f0fdfa',
+      border: '#99f6e4'
+    },
+    clinicalHighlights: [
+      'Research question and hypotheses framed with the framework that fits the design (PICO, PECO, and others)',
+      'Target, source, and study populations with eligibility criteria checked for contradictions',
+      'Variable dictionary with roles, types, and operational definitions, checked against the design',
+      'Statistical analysis plan chosen by deterministic rules, with assumptions, diagnostics, and alternatives',
+      'Ethics documentation drafts, labelled as drafts that are not ethics approval',
+      'Methodological audit with severities, separating verified errors from recommendations',
+      'Readiness assessment by domain with critical warnings always shown'
+    ],
+    supportedStandards: ['SPIRIT 2025', 'CONSORT 2025', 'STROBE', 'STARD 2015', 'TRIPOD+AI', 'PRISMA-P 2015', 'COREQ'],
+    exportFormats: ['Protocol (DOCX)', 'Protocol (PDF)', 'Research package (ZIP)', 'Project file (JSON)'],
+    workflowSteps: [
+      { step: '1', title: 'Idea', desc: 'Describe the research idea; nothing is filled in for you.' },
+      { step: '2', title: 'Design', desc: 'Answer the questions the chosen design needs; contradictions are shown, never resolved silently.' },
+      { step: '3', title: 'Plan', desc: 'Define the population, variables, and analysis plan, each checked by deterministic rules.' },
+      { step: '4', title: 'Audit & Export', desc: 'Run methodological audit with severities, inspect readiness warnings, and export DOCX, PDF, or ZIP.' }
+    ],
+    authorNotes: 'Dr Raouf Roshdy — ProtocolAI. A research-design tool, not for patient care. Drafts are not ethics approval or registration.'
   }
 ];
 

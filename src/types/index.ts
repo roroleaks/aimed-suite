@@ -18,7 +18,7 @@ export interface AppItem {
   githubUrl: string;
   primaryLanguage: string;
   featured?: boolean;
-  status: 'Operational' | 'Production' | 'Active';
+  status?: 'Operational' | 'Production' | 'Active' | 'Preview';
   badges: string[];
   color: {
     primary: string;
