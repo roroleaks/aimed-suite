@@ -32,7 +32,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectApp, onNavigateHome }) =
             </p>
             <div className="flex items-center gap-3">
               <a
-                href="https://dr-raouf.lovable.app/"
+                href="https://raoufcv.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit Dr. Raouf Roshdy's portfolio (opens in a new tab)"
@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectApp, onNavigateHome }) =
               </a>
               <div>
                 <a
-                  href="https://dr-raouf.lovable.app/"
+                  href="https://raoufcv.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs font-bold text-slate-900 hover:text-teal-700 transition-colors duration-150 cursor-pointer block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-600 rounded"

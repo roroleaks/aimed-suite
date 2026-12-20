@@ -159,7 +159,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Lead Investigator Badge with Photo */}
           <div className="flex items-center gap-2 pl-1.5 sm:pl-2 border-l border-slate-200">
             <a
-              href="https://dr-raouf.lovable.app/"
+              href="https://raoufcv.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit Dr. Raouf Roshdy's academic portfolio (opens in a new tab)"
@@ -175,7 +175,7 @@ export const Header: React.FC<HeaderProps> = ({
             </a>
             <div className="hidden sm:block text-left">
               <a
-                href="https://dr-raouf.lovable.app/"
+                href="https://raoufcv.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs font-bold text-slate-800 leading-tight hover:text-teal-700 transition-colors duration-150 cursor-pointer block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-600 rounded"
