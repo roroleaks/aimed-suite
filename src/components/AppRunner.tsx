@@ -308,7 +308,7 @@ export const AppRunner: React.FC<AppRunnerProps> = ({ app, onBack, onSelectApp }
         <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <a
-              href="https://raoufcv.vercel.app/"
+              href="https://dr-raouf.lovable.app/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit Dr. Raouf Roshdy's academic portfolio (opens in a new tab)"
@@ -323,7 +323,7 @@ export const AppRunner: React.FC<AppRunnerProps> = ({ app, onBack, onSelectApp }
             </a>
             <div>
               <a
-                href="https://raoufcv.vercel.app/"
+                href="https://dr-raouf.lovable.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm font-bold text-slate-900 hover:text-teal-700 transition-colors duration-150 cursor-pointer block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-600 rounded"

@@ -94,7 +94,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQrModal }) => {
               aria-label="Expand QR code modal"
             >
               <img 
-                src="/qr-code.svg" 
+                src="/qr-code.png?v=2" 
                 alt="QR code linking to roshdy-med-suite.vercel.app" 
                 className="w-full h-full object-contain"
               />

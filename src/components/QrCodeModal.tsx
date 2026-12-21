@@ -80,7 +80,7 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({
         <div className="my-5 flex flex-col items-center justify-center">
           <div className="p-3 bg-white rounded-2xl border border-slate-200 shadow-sm flex items-center justify-center w-48 h-48">
             <img 
-              src="/qr-code.svg" 
+              src="/qr-code.png?v=2" 
               alt={`QR code linking to ${url}`} 
               className="w-full h-full object-contain rounded-[4px]"
             />
